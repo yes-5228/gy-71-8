@@ -24,7 +24,7 @@
       </button>
       <button type="button" class="stat-card danger" @click="$emit('navigate', 'reminders')">
         <span>逾期金额</span>
-        <strong>{{ currency(stats.overdue_amount) }}</strong>
+        <strong>{{ currency(stats.overdue_amount) }}（{{ stats.overdue_count }}笔）</strong>
       </button>
       <button type="button" class="stat-card" @click="$emit('navigate', 'reminders')">
         <span>30天到期</span>

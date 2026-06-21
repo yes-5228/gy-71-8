@@ -215,10 +215,9 @@ td small {
 
 .status-maintenance,
 .status-terminated,
-.status-reserved,
-.status-renewed {
-  background: #e8eaf6;
-  color: #3949ab;
+.status-reserved {
+  background: #edf1f5;
+  color: #4b5966;
 }
 
 .split-grid {

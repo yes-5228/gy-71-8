@@ -56,12 +56,23 @@ def overdue_payments(db: Session) -> list[Payment]:
     return list(db.scalars(stmt).all())
 
 
-def refresh_overdue_payments(db: Session) -> None:
+def refresh_overdue_payments(db: Session) -> int:
     today = date.today()
-    payments = db.scalars(
-        select(Payment).where(Payment.status == "unpaid", Payment.due_date < today)
-    ).all()
+    stmt = (
+        select(Payment)
+        .where(
+            Payment.status == "unpaid",
+            Payment.due_date < today,
+            Payment.paid_at.is_(None),
+        )
+    )
+    payments = db.scalars(stmt).all()
+    count = 0
     for payment in payments:
+        if payment.paid_at is not None:
+            continue
         payment.status = "overdue"
-    if payments:
+        count += 1
+    if count:
         db.commit()
+    return count
